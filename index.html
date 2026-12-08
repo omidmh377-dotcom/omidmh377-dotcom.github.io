@@ -3,152 +3,277 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omid Motavalli Habibi | Aviation Safety Specialist</title>
-    <!-- اضافه کردن فونت مدرن برای خوانایی بهتر -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>Omid Motavalli Habibi | Aviation Safety & Tech Innovator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { 
-            font-family: 'Roboto', sans-serif; 
-            line-height: 1.6; 
-            margin: 0;
-            padding: 0;
-            color: #333; 
-            /* تصویر پس‌زمینه هواپیما در فرودگاه */
-            background-image: linear-gradient(rgba(0, 20, 40, 0.85), rgba(0, 20, 40, 0.85)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=2000&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
+        :root {
+            --bg-color: #0a192f; /* سرمه‌ای تیره هوانوردی */
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #e6f1ff;
+            --accent-color: #64ffda; /* رنگ تکنولوژی */
+            --secondary-text: #8892b0;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* حالت روشن */
+        .light-mode {
+            --bg-color: #f4f6f9;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #112240;
+            --accent-color: #0077b5;
+            --secondary-text: #495670;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.3s ease; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 50% 0%, rgba(100, 255, 218, 0.1) 0%, transparent 50%);
             background-attachment: fixed;
-            background-color: #002244; /* رنگ پشتیبان در صورت لود نشدن عکس */
-        }
-        
-        .container {
-            max-width: 850px; 
-            margin: 40px auto; 
-            padding: 40px;
-            background-color: rgba(255, 255, 255, 0.95); /* کارت سفید با شفافیت جزئی */
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border-top: 5px solid #0077b5; /* خط آبی بالای کارت */
         }
 
-        .header { 
-            text-align: center; 
-            margin-bottom: 30px; 
-            border-bottom: 2px solid #e0e0e0; 
-            padding-bottom: 25px; 
-        }
-
-        .profile-pic { 
-            width: 160px; 
-            height: 160px; 
-            border-radius: 50%; 
-            object-fit: cover; 
-            border: 4px solid #fff; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            margin-bottom: 15px;
-            background-color: #e0e0e0;
-        }
-
-        h1 { margin: 10px 0; color: #002244; font-size: 2.2em; letter-spacing: 1px;}
-        h2 { 
-            color: #0077b5; 
-            border-bottom: 2px solid #0077b5; 
-            padding-bottom: 5px; 
-            margin-top: 35px;
-            font-size: 1.4em;
-            display: inline-block;
-        }
-        
-        .title { font-size: 1.1em; color: #444; font-weight: 700; margin-top: 5px; }
-        .company { font-size: 1.1em; color: #666; margin-top: 5px; font-weight: 300;}
-        
-        .btn-group {
-            margin-top: 20px;
+        /* هدر شیشه‌ای */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn { 
-            padding: 12px 25px; 
-            background-color: #0077b5; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 30px; 
-            font-weight: bold;
-            transition: all 0.3s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .btn:hover { 
-            background-color: #005582; 
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary { background-color: #333; }
-        .btn-secondary:hover { background-color: #111; }
-
-        ul { padding-left: 0; list-style-type: none; }
-        li { 
-            margin-bottom: 12px; 
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #0077b5;
-            border-radius: 4px;
-            display: flex;
+            justify-content: space-between;
             align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
         }
-        .icon { margin-right: 15px; font-size: 1.5em; }
-        li strong { color: #002244; }
+
+        .logo { font-weight: 800; font-size: 1.2rem; color: var(--accent-color); letter-spacing: 1px; }
+
+        .theme-toggle {
+            background: none; border: none; color: var(--text-color);
+            font-size: 1.2rem; cursor: pointer;
+        }
+
+        /* بخش معرفی اصلی */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .profile-pic {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
+        .hero .title { font-size: 1.2rem; color: var(--accent-color); font-weight: 600; margin-bottom: 15px; }
+        .hero .summary { max-width: 700px; color: var(--secondary-text); font-size: 1.1rem; margin-bottom: 30px; }
+
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .btn {
+            padding: 12px 28px; border-radius: 4px;
+            text-decoration: none; font-weight: 600; font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .btn-primary { background-color: var(--accent-color); color: #0a192f; border: 1px solid var(--accent-color); }
+        .btn-primary:hover { background-color: transparent; color: var(--accent-color); }
+        .btn-secondary { background-color: transparent; color: var(--text-color); border: 1px solid var(--secondary-text); }
+        .btn-secondary:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        /* بخش‌های دیگر */
+        section { padding: 100px 10%; }
+        .section-title {
+            font-size: 2rem; color: var(--text-color);
+            margin-bottom: 40px; display: flex; align-items: center;
+        }
+        .section-title::after {
+            content: ""; flex: 1; height: 1px;
+            background: var(--border-color); margin-left: 20px;
+        }
+
+        /* شبکه مهارت‌ها */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px; padding: 25px;
+            backdrop-filter: blur(5px);
+            position: relative; overflow: hidden;
+        }
+        .skill-card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-color);
+        }
+        .skill-card i { font-size: 2rem; color: var(--accent-color); margin-bottom: 15px; }
+        .skill-card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .skill-card p { color: var(--secondary-text); font-size: 0.95rem; }
+
+        /* بخش پروژه‌ها و کتاب */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .project-card .category { font-size: 0.8rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+        .project-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
+        .project-card p { color: var(--secondary-text); margin-bottom: 20px; font-size: 0.95rem; }
+
+        /* فوتر */
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border-color); color: var(--secondary-text); }
+        .social-links a { color: var(--secondary-text); font-size: 1.5rem; margin: 0 10px; text-decoration: none; }
+        .social-links a:hover { color: var(--accent-color); }
+
+        /* انیمیشن ورود (Reveal) */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* واکنش‌گرایی موبایل */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            section { padding: 60px 5%; }
+            .section-title { font-size: 1.6rem; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
-            <!-- عکس پروفایل -->
-            <img src="https://via.placeholder.com/160" alt="Omid Motavalli Habibi" class="profile-pic">
-            
-            <h1>Omid Motavalli Habibi</h1>
-            <div class="title">Airport Safety Specialist | GSE & SMS | AI & Technology</div>
-            <div class="company">Saman Air Services · Tehran Province, Iran</div>
-            
-            <div class="btn-group">
-                <a href="https://www.linkedin.com/in/omid-motavalli-habibi-17a5281b5" target="_blank" class="btn">LinkedIn Profile</a>
-                <a href="mailto:1367omid@gmail.com" class="btn btn-secondary">Contact Me</a>
+    <!-- هدر -->
+    <header>
+        <div class="logo">OMID M. HABIBI</div>
+        <button class="theme-toggle" id="theme-toggle"><i class="fas fa-sun"></i></button>
+    </header>
+
+    <!-- بخش اصلی -->
+    <section class="hero">
+        <!-- تصویر خودت رو جایگزین کن (همون لینکی که از گیت هاب کپی کردی) -->
+        <img src="https://via.placeholder.com/180" alt="Omid Motavalli Habibi" class="profile-pic reveal">
+        <h1 class="reveal">Omid Motavalli Habibi</h1>
+        <div class="title reveal">Aviation Safety Specialist | AI & Game Developer</div>
+        <p class="summary reveal">
+            Bridging the gap between high-stakes aviation safety (SMS & GSE) and modern technology. 
+            Published author, tech innovator, and dedicated professional at Saman Air Services.
+        </p>
+        <div class="btn-group reveal">
+            <a href="https://www.linkedin.com/in/omid-motavalli-habibi-17a5281b5" target="_blank" class="btn btn-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="mailto:1367omid@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> Contact Me</a>
+        </div>
+    </section>
+
+    <!-- بخش تخصص‌ها -->
+    <section id="skills">
+        <h2 class="section-title reveal">Core Capabilities</h2>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <i class="fas fa-plane-shield"></i>
+                <h3>Aviation Safety & SMS</h3>
+                <p>Comprehensive risk assessment, compliance, and safety culture implementation within the high-stakes aviation industry.</p>
+            </div>
+            <div class="skill-card reveal">
+                <i class="fas fa-truck-ramp-box"></i>
+                <h3>GSE Operations</h3>
+                <p>Standards, maintenance planning, and operational coordination for Ground Support Equipment on the tarmac.</p>
+            </div>
+            <div class="skill-card reveal">
+                <i class="fas fa-robot"></i>
+                <h3>AI & Technology</h3>
+                <p>Integrating modern tech solutions and artificial intelligence to optimize aviation safety, logistics, and workflows.</p>
+            </div>
+            <div class="skill-card reveal">
+                <i class="fas fa-gamepad"></i>
+                <h3>Game Development</h3>
+                <p>Creative problem-solving and interactive simulation design, applying gamification to safety training.</p>
             </div>
         </div>
+    </section>
 
-        <h2>Aviation Background</h2>
-        <p>
-            Dedicated professional specializing in <strong>Ground Support Equipment (GSE)</strong> and <strong>Safety Management Systems (SMS)</strong> within the high-stakes aviation industry. With a strong operational background at Saman Air Services, I ensure strict adherence to safety protocols, risk management, and operational efficiency on the tarmac.
-        </p>
+    <!-- بخش پروژه‌ها و کتاب -->
+    <section id="projects">
+        <h2 class="section-title reveal">Projects & Publications</h2>
+        <div class="projects-grid">
+            <div class="project-card reveal">
+                <div class="category">Publication</div>
+                <h3>Published Book</h3>
+                <p>Authored and published a professional book in the field, demonstrating deep subject matter expertise and dedication to knowledge sharing.</p>
+                <!-- لینک کتاب یا خرید رو اینجا بذار -->
+                <a href="#" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">View Details</a>
+            </div>
+            <div class="project-card reveal">
+                <div class="category">Game Development</div>
+                <h3>Interactive Simulation</h3>
+                <p>Developed an interactive simulation/game aimed at enhancing safety training through gamification and creative problem-solving.</p>
+                <!-- لینک پروژه بازی رو اینجا بذار -->
+                <a href="#" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;">View Project</a>
+            </div>
+            <div class="project-card reveal">
+                <div class="category">Aviation & Tech</div>
+                <h3>SMS & GSE Systems</h3>
+                <p>Contributed to the optimization and standardization of Ground Support Equipment and Safety Management Systems at Saman Air Services.</p>
+            </div>
+        </div>
+    </section>
 
-        <h2>Core Capabilities</h2>
-        <ul>
-            <li>
-                <span class="icon">✈️</span>
-                <div><strong>Aviation Safety & SMS:</strong> Comprehensive risk assessment, compliance, and safety culture implementation.</div>
-            </li>
-            <li>
-                <span class="icon">🚛</span>
-                <div><strong>GSE Operations:</strong> Standards, maintenance planning, and operational coordination for ground support equipment.</div>
-            </li>
-            <li>
-                <span class="icon">🤖</span>
-                <div><strong>AI & Technology:</strong> Integrating modern tech solutions to optimize aviation safety and logistics.</div>
-            </li>
-            <li>
-                <span class="icon">🎮</span>
-                <div><strong>Game Development:</strong> Creative problem-solving and interactive simulation design (applying gamification to safety training).</div>
-            </li>
-        </ul>
+    <!-- فوتر -->
+    <footer class="reveal">
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/omid-motavalli-habibi-17a5281b5" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:1367omid@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="https://omidmh377-dotcom.github.io" target="_blank"><i class="fas fa-globe"></i></a>
+        </div>
+        <p style="margin-top: 20px;">&copy; 2024 Omid Motavalli Habibi. All rights reserved.</p>
+    </footer>
 
-        <h2>Contact Details</h2>
-        <p>📍 Tehran Province, Iran</p>
-        <p>📧 <a href="mailto:1367omid@gmail.com" style="color:#0077b5;">1367omid@gmail.com</a></p>
-    </div>
+    <script>
+        // اسکریپت تغییر تم (دارک/لایت)
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
 
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            } else {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        });
+
+        // اسکریپت انیمیشن اسکرول
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                } else {
+                    reveals[i].classList.remove('active');
+                }
+            }
+        }
+        // اجرای اولیه
+        reveal();
+    </script>
 </body>
 </html>
