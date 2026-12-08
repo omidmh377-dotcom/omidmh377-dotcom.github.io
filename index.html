@@ -3,228 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omid Motavalli Habibi | Aviation Safety & Tech Innovator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #0a192f; 
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --text-color: #e6f1ff;
-            --accent-color: #64ffda; 
-            --secondary-text: #8892b0;
-            --border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .light-mode {
-            --bg-color: #f4f6f9;
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --text-color: #112240;
-            --accent-color: #0077b5;
-            --secondary-text: #495670;
-            --border-color: rgba(0, 0, 0, 0.1);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.3s ease; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            background-image: radial-gradient(circle at 50% 0%, rgba(100, 255, 218, 0.1) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
-
-        header { position: fixed; top: 0; width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border-color); }
-        .logo { font-weight: 800; font-size: 1.2rem; color: var(--accent-color); }
-        .theme-toggle { background: none; border: none; color: var(--text-color); font-size: 1.2rem; cursor: pointer; }
-        
-        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px; }
-        
-        /* عکس پروفایل شما در اینجا قرار گرفته است */
-        .profile-pic { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; object-position: top; border: 4px solid var(--accent-color); box-shadow: 0 0 20px rgba(100, 255, 218, 0.3); margin-bottom: 20px; }
-        
-        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; }
-        .hero .title { font-size: 1.2rem; color: var(--accent-color); font-weight: 600; margin-bottom: 15px; }
-        .hero .summary { max-width: 800px; color: var(--secondary-text); font-size: 1.05rem; margin-bottom: 30px; text-align: left; }
-        .hero .summary p { margin-bottom: 15px; }
-        .hero .summary ul { padding-left: 20px; margin-bottom: 15px; }
-        
-        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
-        .btn { padding: 12px 24px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px;}
-        .btn-primary { background-color: var(--accent-color); color: #0a192f; border: 1px solid var(--accent-color); }
-        .btn-primary:hover { background-color: transparent; color: var(--accent-color); }
-        .btn-secondary { background-color: transparent; color: var(--text-color); border: 1px solid var(--secondary-text); }
-        .btn-secondary:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-telegram { background-color: #0088cc; color: white; border: 1px solid #0088cc; }
-        .btn-telegram:hover { background-color: transparent; color: #0088cc; }
-        .btn-medium { background-color: #000; color: white; border: 1px solid #000; }
-        .btn-medium:hover { background-color: transparent; color: var(--text-color); }
-        
-        section { padding: 80px 10%; }
-        .section-title { font-size: 2rem; color: var(--text-color); margin-bottom: 40px; display: flex; align-items: center; }
-        .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-color); margin-left: 20px; }
-        
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .skill-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 25px; backdrop-filter: blur(5px); position: relative; overflow: hidden; }
-        .skill-card::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent-color); }
-        .skill-card i { font-size: 2rem; color: var(--accent-color); margin-bottom: 15px; }
-        .skill-card h3 { margin-bottom: 10px; font-size: 1.2rem; }
-        .skill-card p { color: var(--secondary-text); font-size: 0.95rem; }
-        
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
-        .project-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 30px; backdrop-filter: blur(10px); display: flex; flex-direction: column; }
-        .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .project-card .category { font-size: 0.8rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
-        .project-card h3 { font-size: 1.4rem; margin-bottom: 15px; }
-        .project-card p { color: var(--secondary-text); margin-bottom: 20px; font-size: 0.95rem; flex-grow: 1; }
-        .btn-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;}
-        
-        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border-color); color: var(--secondary-text); }
-        .social-links a { color: var(--secondary-text); font-size: 1.5rem; margin: 0 10px; text-decoration: none; }
-        .social-links a:hover { color: var(--accent-color); }
-        
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.2rem; }
-            section { padding: 60px 5%; }
-            .section-title { font-size: 1.6rem; }
-            .hero .summary { font-size: 0.95rem; }
-        }
-    </style>
+    <title>Omid Motavalli Habibi | Portfolio</title>
+    <!-- لینک به فایل CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- فونت گوگل -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- کد تایید گوگل سرچ کنسول را اینجا قرار دهید -->
+    <!-- <meta name="google-site-verification" content="..." /> -->
 </head>
 <body>
 
-    <header>
+    <!-- هدر / منو -->
+    <header class="navbar">
         <div class="logo">OMID M. HABIBI</div>
-        <button class="theme-toggle" id="theme-toggle"><i class="fas fa-sun"></i></button>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact" class="btn-primary">Contact Me</a>
+        </nav>
     </header>
 
+    <!-- بخش معرفی (Hero Section) -->
     <section class="hero">
-        <!-- لینک عکس شما در اینجا قرار گرفت -->
-        <img src="https://github.com/omidmh377-dotcom/omidmh377-dotcom.github.io/blob/main/Messenger_creation_2E89F41B-CA1F-4A35-B9C0-FE4EC006782C.jpeg?raw=true" alt="Omid Motavalli Habibi" class="profile-pic reveal">
-        
-        <h1 class="reveal">Omid Motavalli Habibi</h1>
-        <div class="title reveal">Airport Safety Specialist | Tech Innovator | Author</div>
-        
-        <div class="summary reveal">
-            <p>I’m an Airport Ground Safety Specialist, Digital Project Creator, and Published Author with over 12 years of professional experience.</p>
-            <p>My professional background is in aviation safety, Ground Support Equipment (GSE) operations, Safety Management Systems (SMS), risk management, and airport safety compliance. Throughout my career, I have contributed to safety operations at major international airports, including Mehrabad and Imam Khomeini International Airports.</p>
-            <p>Beyond aviation, I’m passionate about technology, artificial intelligence, and digital innovation. I independently explore and build digital projects using tools such as Google AI Studio, Supabase, and Netlify.</p>
-            <p>My professional interests bring together three areas:</p>
-            <ul>
-                <li>Aviation Safety & Risk Management</li>
-                <li>Artificial Intelligence & Digital Innovation</li>
-                <li>Game Development, Entrepreneurship & Creative Projects</li>
-            </ul>
-            <p>I believe in continuous learning, creative thinking, and turning ideas into real-world projects. Let's connect and create something meaningful.</p>
-        </div>
-
-        <div class="btn-group reveal">
-            <a href="https://www.linkedin.com/in/omid-motavalli-habibi-17a5281b5" target="_blank" class="btn btn-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://medium.com/@1367omid" target="_blank" class="btn btn-medium"><i class="fab fa-medium"></i> Medium Articles</a>
-            <a href="mailto:1367omid@gmail.com" class="btn btn-secondary"><i class="fas fa-envelope"></i> Contact Me</a>
+        <div class="hero-content">
+            <h1>AVIATION SAFETY & TECH INNOVATION</h1>
+            <p>Airport Ground Safety Specialist, Digital Project Creator, and Published Author with over 12 years of professional experience.</p>
+            <a href="#expertise" class="btn-secondary">Explore My Work</a>
         </div>
     </section>
 
-    <section id="skills">
-        <h2 class="section-title reveal">Core Capabilities</h2>
-        <div class="skills-grid">
-            <div class="skill-card reveal">
-                <i class="fas fa-plane-shield"></i>
+    <!-- بخش مهارت‌ها -->
+    <section id="expertise" class="section">
+        <div class="section-title">
+            <span class="badge">CORE CAPABILITIES</span>
+            <h2>My Expertise</h2>
+        </div>
+        
+        <div class="grid-cards">
+            <div class="card">
                 <h3>Aviation Safety & SMS</h3>
                 <p>Comprehensive risk assessment, compliance, and safety culture implementation at major international airports.</p>
             </div>
-            <div class="skill-card reveal">
-                <i class="fas fa-truck-ramp-box"></i>
+            <div class="card">
                 <h3>GSE Operations</h3>
                 <p>Standards, maintenance planning, and operational coordination for Ground Support Equipment on the tarmac.</p>
             </div>
-            <div class="skill-card reveal">
-                <i class="fas fa-robot"></i>
+            <div class="card">
                 <h3>AI & Digital Innovation</h3>
                 <p>Building digital projects using Google AI Studio, Supabase, and exploring blockchain & emerging tech.</p>
             </div>
-            <div class="skill-card reveal">
-                <i class="fas fa-gamepad"></i>
+            <div class="card">
                 <h3>Game Development</h3>
                 <p>Creative problem-solving, interactive simulation design, and developing games for digital platforms.</p>
             </div>
         </div>
     </section>
 
-    <section id="projects">
-        <h2 class="section-title reveal">Projects & Publications</h2>
-        <div class="projects-grid">
-            <div class="project-card reveal">
-                <div class="category">Published Book</div>
+    <!-- بخش پروژه‌ها و کتاب -->
+    <section id="projects" class="section" style="background-color: #f9f9f9;">
+        <div class="section-title">
+            <span class="badge">PORTFOLIO</span>
+            <h2>Projects & Publications</h2>
+        </div>
+
+        <div class="grid-cards">
+            <div class="card">
                 <h3>Shadow and Summit (سایه و اوج)</h3>
                 <p>Authored and published by Sanjagh, available on Taaghche. A professional literary work demonstrating deep subject matter expertise.</p>
-                <div class="btn-container">
-                    <a href="#" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;"><i class="fas fa-book"></i> View on Taaghche</a>
-                </div>
             </div>
-
-            <div class="project-card reveal">
-                <div class="category">Telegram Mini Apps</div>
+            <div class="card">
                 <h3>Interactive Telegram Games</h3>
                 <p>Designed and developed engaging mini-games for the Telegram platform, focusing on user retention and creative gamification.</p>
-                <div class="btn-container">
-                    <a href="https://t.me/Island_Rise_Bot" target="_blank" class="btn btn-telegram" style="padding: 8px 16px; font-size: 0.9rem;"><i class="fab fa-telegram"></i> Island Rise</a>
-                    <a href="https://t.me/iranian_landbot" target="_blank" class="btn btn-telegram" style="padding: 8px 16px; font-size: 0.9rem;"><i class="fab fa-telegram"></i> Iranian Land</a>
-                </div>
             </div>
-
-            <div class="project-card reveal">
-                <div class="category">Digital Articles</div>
+            <div class="card">
                 <h3>Tech & Metaverse Publications</h3>
                 <p>Published in-depth articles on Medium covering emerging technologies, digital economies, and the future of Web3.</p>
-                <div class="btn-container">
-                    <a href="https://medium.com/@1367omid/the-world-of-nfts-non-fungible-tokens-05e9f877f527" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;"><i class="fab fa-medium"></i> The World of NFTs</a>
-                    <a href="https://medium.com/@1367omid/play-to-earn-metaverse-games-a-new-era-of-digital-economy-01ecfc58d27d" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;"><i class="fab fa-medium"></i> Play-to-Earn</a>
-                </div>
             </div>
         </div>
     </section>
 
-    <footer class="reveal">
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/omid-motavalli-habibi-17a5281b5" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://medium.com/@1367omid" target="_blank"><i class="fab fa-medium"></i></a>
-            <a href="mailto:1367omid@gmail.com"><i class="fas fa-envelope"></i></a>
-            <a href="https://omidmh377-dotcom.github.io" target="_blank"><i class="fas fa-globe"></i></a>
+    <!-- فوتر / ارتباط -->
+    <footer id="contact">
+        <h2>Let's Connect</h2>
+        <p>I believe in continuous learning and turning ideas into real-world projects.</p>
+        <div class="footer-links">
+            <a href="https://medium.com/@yourusername" target="_blank">Medium</a>
+            <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
+            <a href="mailto:your@email.com">Email</a>
         </div>
-        <p style="margin-top: 20px;">&copy; 2024 Omid Motavalli Habibi. All rights reserved.</p>
+        <p class="copyright">© 2024 Omid Motavalli Habibi. All rights reserved.</p>
     </footer>
 
-    <script>
-        // کدهای تغییر تم و انیمیشن
-        const themeToggle = document.getElementById('theme-toggle');
-        const body = document.body;
-        const icon = themeToggle.querySelector('i');
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('light-mode');
-            if (body.classList.contains('light-mode')) {
-                icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
-            } else {
-                icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
-            }
-        });
-        window.addEventListener('scroll', reveal);
-        function reveal() {
-            var reveals = document.querySelectorAll('.reveal');
-            for (var i = 0; i < reveals.length; i++) {
-                var windowheight = window.innerHeight;
-                var revealtop = reveals[i].getBoundingClientRect().top;
-                var revealpoint = 150;
-                if (revealtop < windowheight - revealpoint) { reveals[i].classList.add('active'); }
-                else { reveals[i].classList.remove('active'); }
-            }
-        }
-        reveal();
-    </script>
 </body>
 </html>
